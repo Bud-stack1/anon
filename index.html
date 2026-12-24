@@ -8,7 +8,7 @@ h1{font-size:20px;line-height:1.4}.dim{opacity:.5}
 button{width:100%;padding:16px;border:0;border-radius:16px;background:#d6246e;color:#fff;font-size:18px;font-weight:700}
 </style></head><body>
 <div class="icon">😻</div>
-<img src="story.jpg" alt="Картинка для истории">
+<img src="story%20(1).jpg" alt="Картинка для истории">
 <h1>Для того, чтобы выложить историю со своей ссылкой на анонимные признания – нажми кнопку ниже.</h1>
 <p class="dim">Твои подписчики смогут написать тебе анонимно</p>
 <p><b>написать мне 👇</b></p>
@@ -21,6 +21,6 @@ document.getElementById('b').onclick=()=>{
   if(!tg.isVersionAtLeast('7.8')) return tg.showAlert('Обнови Telegram, чтобы выложить историю.');
   const p={text:'Отправь мне анонимное сообщение 👉 '+link};
   if(tg.initDataUnsafe.user?.is_premium) p.widget_link={url:link,name:'Написать мне'};
-  tg.shareToStory(new URL('story.jpg',location.href).href,p);
+  tg.shareToStory(new URL('story%20(1).jpg',location.href).href,p);
 };
 </script></body></html>
