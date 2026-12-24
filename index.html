@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;padding:20px;text-align:center;font-family:system-ui,sans-serif;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#222)}
+.icon{font-size:56px}img{width:55%;border-radius:20px;margin:8px 0}
+h1{font-size:20px;line-height:1.4}.dim{opacity:.5}
+button{width:100%;padding:16px;border:0;border-radius:16px;background:#d6246e;color:#fff;font-size:18px;font-weight:700}
+</style></head><body>
+<div class="icon">😻</div>
+<img src="story.jpg" alt="Картинка для истории">
+<h1>Для того, чтобы выложить историю со своей ссылкой на анонимные признания – нажми кнопку ниже.</h1>
+<p class="dim">Твои подписчики смогут написать тебе анонимно</p>
+<p><b>написать мне 👇</b></p>
+<button id="b">Выложить историю</button>
+<script>
+const tg=window.Telegram.WebApp; tg.ready(); tg.expand();
+const link=new URLSearchParams(location.search).get('link')||'';
+document.getElementById('b').onclick=()=>{
+  if(!link.startsWith('https://t.me/')) return tg.showAlert('Открой это окно через кнопку в боте.');
+  if(!tg.isVersionAtLeast('7.8')) return tg.showAlert('Обнови Telegram, чтобы выложить историю.');
+  const p={text:'Отправь мне анонимное сообщение 👉 '+link};
+  if(tg.initDataUnsafe.user?.is_premium) p.widget_link={url:link,name:'Написать мне'};
+  tg.shareToStory(new URL('story.jpg',location.href).href,p);
+};
+</script></body></html>
