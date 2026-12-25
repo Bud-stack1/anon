@@ -1,0 +1,26 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;height:var(--tg-viewport-stable-height,100vh);display:flex;flex-direction:column;align-items:center;text-align:center;font-family:Comfortaa,system-ui,sans-serif;background:#07163d;color:#fff}
+main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.snow{font-size:72px;line-height:1.1}img{height:52%;max-width:100%;object-fit:contain;margin:10px 0}
+p{margin:6px 0}button{width:100%;padding:16px;border:0;border-radius:16px;background:#1677ff;color:#fff;font-size:18px;font-weight:700;font-family:inherit}
+</style></head><body>
+<main>
+<div class="snow">❄️</div><img id="i" alt="">
+<p><b>Поделись итогами года 2026</b></p><p>Его увидят все подписчики</p>
+</main>
+<button id="b">Выложить историю</button>
+<script>
+const tg=window.Telegram.WebApp; tg.ready(); tg.expand();
+const q=new URLSearchParams(location.search), pic=q.get('img')||'';
+document.getElementById('i').src=pic;
+document.getElementById('b').onclick=()=>{
+  if(!pic.startsWith('https://')) return tg.showAlert('Открой это окно из бота.');
+  if(!tg.isVersionAtLeast('7.8')) return tg.showAlert('Обнови Telegram.');
+  tg.shareToStory(pic,{text:q.get('cap')||''});
+};
+</script></body></html>
