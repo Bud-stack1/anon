@@ -1,0 +1,35 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:16px;height:var(--tg-viewport-stable-height,100vh);display:flex;flex-direction:column;text-align:center;font-family:system-ui,sans-serif;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#222)}
+main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.icon{font-size:48px}img{height:38%;max-width:80%;object-fit:contain;border-radius:16px;margin:10px 0}
+h1{font-size:19px;line-height:1.4;margin:8px 0}p{opacity:.5;margin:4px 0}
+button{width:100%;padding:16px;border:0;border-radius:16px;background:#d6246e;color:#fff;font-size:18px;font-weight:700}
+</style></head><body>
+<main>
+<div class="icon">😻</div>
+<img id="i" alt="" hidden><!--FINDER-->
+<h1>Для того, чтобы выложить историю со своей ссылкой на анонимные послания – нажми кнопку ниже.</h1>
+<p>Твои подписчики смогут написать тебе анонимно</p>
+</main>
+<button id="b">Выложить историю</button>
+<script>
+const tg=window.Telegram.WebApp; tg.ready(); tg.expand();
+const link=new URLSearchParams(location.search).get('link')||'';
+const names=['story%20(3).jpg','story%20(2).jpg','story%20(1).jpg','story.jpg'];
+const img=document.getElementById('i'); let n=0, pic='';
+img.onload=()=>{pic=img.src; img.hidden=false};
+img.onerror=()=>{ if(++n<names.length) img.src=names[n]+'?v=9' };
+img.src=names[0]+'?v=9';
+document.getElementById('b').onclick=()=>{
+  if(!link.startsWith('https://t.me/')) return tg.showAlert('Открой это окно через кнопку в боте.');
+  if(!tg.isVersionAtLeast('7.8')) return tg.showAlert('Обнови Telegram.');
+  if(!pic) return tg.showAlert('Картинка не найдена на GitHub.');
+  const p={text:'Отправь мне анонимное послание 👉 '+link};
+  if(tg.initDataUnsafe.user?.is_premium) p.widget_link={url:link,name:'Написать мне'};
+  tg.shareToStory(pic,p);
+};
+</script></body></html>
